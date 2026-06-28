@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { background: #1a1a1a; color: white; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .progress-container { width: 80%; background: #333; border-radius: 10px; height: 10px; margin: 20px 0; overflow: hidden; display: none; }
+        #fill { width: 0%; height: 100%; background: #1dbd45; transition: 0.2s; }
+        button { padding: 10px 30px; background: #1dbd45; border: none; color: white; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:disabled { background: #555; }
+    </style>
+</head>
+<body>
+    <h3>Kinetic Test Launcher</h3>
+    <button id="btn">ИГРАТЬ (1.20.1)</button>
+    
+    <div class="progress-container" id="p-cont">
+        <div id="fill"></div>
+    </div>
+    <div id="status" style="font-size: 12px; margin-top: 10px;">Нажмите кнопку для теста</div>
+
+    <script>
+        const { ipcRenderer } = require('electron');
+        const btn = document.getElementById('btn');
+        const fill = document.getElementById('fill');
+        const status = document.getElementById('status');
+
+        btn.onclick = () => {
+            btn.disabled = true;
+            document.getElementById('p-cont').style.display = 'block';
+            status.innerText = "Загрузка библиотек Mojang...";
+            ipcRenderer.send('start-test-launch');
+        };
+
+        ipcRenderer.on('progress', (event, percent) => {
+            fill.style.width = percent + '%';
+            status.innerText = "Загрузка ресурсов: " + percent + "%";
+        });
+    </script>
+</body>
+</html>

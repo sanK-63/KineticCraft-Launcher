@@ -1,0 +1,15 @@
+node_modules/
+launcher/node_modules/
+test-launcher/node_modules/
+dist/
+launcher/dist/
+*.log
+world/
+usercache.json
+logs/
+launcher_log.txt
+crash-reports/
+libraries/
+cache/
+versions/
+assets/

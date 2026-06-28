@@ -1,0 +1,7 @@
+@echo off
+set TELEGRAM_BOT_TOKEN=8718492714:AAHALTR3J4w1YnsUTPLJ56DxCZnAnrS7G4Y
+set SERVER_ADMIN_ID=1144136681
+set START_SCRIPT=..\start.bat
+set SERVER_WORKING_DIR=%~dp0..\
+cd /d %~dp0
+python bot_control.py

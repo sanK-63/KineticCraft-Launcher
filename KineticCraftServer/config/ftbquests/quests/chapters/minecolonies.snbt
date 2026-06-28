@@ -1,0 +1,656 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "minecolonies"
+	group: ""
+	icon: "minecolonies:blockhuttownhall"
+	id: "720FE2A46798BB37"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			id: "7BC9E325F90DA1E5"
+			rewards: [{
+				id: "17978870CDD828C9"
+				type: "xp_levels"
+				xp_levels: 1
+			}]
+			subtitle: "Начни свою колонию"
+			tasks: [{
+				id: "3D86F2B1AA099697"
+				item: "minecolonies:supplycampdeployer"
+				type: "item"
+			}]
+			x: 18.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7BC9E325F90DA1E5"]
+			id: "0B4B2E1E59B86532"
+			tasks: [{
+				id: "4DB19F42FB542CA2"
+				item: "minecolonies:blockhuttownhall"
+				type: "item"
+			}]
+			x: 18.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["0B4B2E1E59B86532"]
+			id: "4F19ED35E1CB105E"
+			rewards: [{
+				id: "5FD325FFADBB872F"
+				type: "xp_levels"
+				xp_levels: 1
+			}]
+			subtitle: "Позволяет строить знадия (нужно нанять рабочего)"
+			tasks: [{
+				id: "3AA0EE167461AEDC"
+				item: "minecolonies:blockhutbuilder"
+				type: "item"
+			}]
+			x: 18.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["4F19ED35E1CB105E"]
+			id: "037F1AB7C1429C0F"
+			rewards: [{
+				id: "4FFB1B04C709B39A"
+				type: "xp_levels"
+				xp_levels: 10
+			}]
+			subtitle: "Дом для жителей"
+			tasks: [{
+				id: "3CC6FDA6BF8C413C"
+				item: "minecolonies:blockhutcitizen"
+				type: "item"
+			}]
+			x: 17.5d
+			y: -4.0d
+		}
+		{
+			dependencies: ["4F19ED35E1CB105E"]
+			id: "5D8090AD3283660C"
+			rewards: [{
+				id: "79DC1DF9D46B3827"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [{
+				id: "252B5E0B2DE33BF6"
+				item: "minecolonies:blockhutfield"
+				type: "item"
+			}]
+			x: 18.5d
+			y: -8.0d
+		}
+		{
+			dependencies: ["4F19ED35E1CB105E"]
+			id: "6B36CC8FACDDBFAB"
+			rewards: [{
+				id: "0277D5A8C20ACE8B"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [{
+				id: "001C56044FBE5995"
+				item: "minecolonies:blockhutfarmer"
+				type: "item"
+			}]
+			x: 21.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["4F19ED35E1CB105E"]
+			id: "014EC921E27221F4"
+			rewards: [{
+				id: "1F0456FFC8539651"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [{
+				id: "1DA3ECC5A5702ADE"
+				item: "minecolonies:blockhutminer"
+				type: "item"
+			}]
+			x: 16.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["014EC921E27221F4"]
+			id: "6BD8FE3AD406EF9D"
+			tasks: [{
+				id: "6CFFBB793E11939B"
+				item: "minecolonies:blockhutnetherworker"
+				type: "item"
+			}]
+			x: 16.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["5D8090AD3283660C"]
+			id: "0568D709F3DFE3ED"
+			rewards: [{
+				id: "0EE9B7960480797D"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [{
+				id: "214B91C94A9499EB"
+				item: "minecolonies:blockhutlumberjack"
+				type: "item"
+			}]
+			x: 16.5d
+			y: -9.0d
+		}
+		{
+			dependencies: ["6B36CC8FACDDBFAB"]
+			id: "4CFB28884338C240"
+			rewards: [{
+				id: "4578B8BC13178CF7"
+				type: "xp_levels"
+				xp_levels: 15
+			}]
+			tasks: [{
+				id: "4F874498C0712482"
+				item: "minecolonies:blockhutwarehouse"
+				type: "item"
+			}]
+			x: 22.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["5D8090AD3283660C"]
+			id: "4B5BC810B9E3BAB1"
+			tasks: [{
+				id: "4F8E6F603DC1284F"
+				item: "minecolonies:blockhutshepherd"
+				type: "item"
+			}]
+			x: 19.5d
+			y: -8.0d
+		}
+		{
+			dependencies: ["5D8090AD3283660C"]
+			id: "347E295C79FF970D"
+			tasks: [{
+				id: "73A4C79A191FC4AE"
+				item: "minecolonies:blockhutfisherman"
+				type: "item"
+			}]
+			x: 18.5d
+			y: -9.0d
+		}
+		{
+			dependencies: ["5D8090AD3283660C"]
+			id: "133D4B126895FA88"
+			tasks: [{
+				id: "1D861FDA63504A68"
+				item: "minecolonies:blockhutstonemason"
+				type: "item"
+			}]
+			x: 16.5d
+			y: -8.0d
+		}
+		{
+			dependencies: ["5D8090AD3283660C"]
+			id: "24A7DD97C5A152D8"
+			tasks: [{
+				id: "0BD9D5AA554D7594"
+				item: "minecolonies:blockhutcowboy"
+				type: "item"
+			}]
+			x: 20.5d
+			y: -8.0d
+		}
+		{
+			dependencies: ["5D8090AD3283660C"]
+			id: "1750C13862944648"
+			tasks: [{
+				id: "04294B7FE42F6ED1"
+				item: "minecolonies:blockhutswineherder"
+				type: "item"
+			}]
+			x: 17.5d
+			y: -9.0d
+		}
+		{
+			dependencies: ["5D8090AD3283660C"]
+			id: "038D2A187840BF8B"
+			tasks: [{
+				id: "436E79704EBA270D"
+				item: "minecolonies:blockhutchickenherder"
+				type: "item"
+			}]
+			x: 19.5d
+			y: -9.0d
+		}
+		{
+			dependencies: ["256189FB88A3891A"]
+			id: "7C7ED76BA1C1275B"
+			tasks: [{
+				id: "3AC25FE204A1E626"
+				item: "minecolonies:blockhutsmeltery"
+				type: "item"
+			}]
+			x: 19.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["6B36CC8FACDDBFAB"]
+			id: "64CB8F328AFF3A05"
+			rewards: [{
+				id: "768A092069F4C1D2"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [{
+				id: "3673718433379FD4"
+				item: "minecolonies:blockhutcook"
+				type: "item"
+			}]
+			x: 23.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["4F19ED35E1CB105E"]
+			id: "25600DDB544398F8"
+			rewards: [{
+				id: "563D8BC4CD8837D3"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [{
+				id: "69C42880A38B32C5"
+				item: "minecolonies:blockhutbarracks"
+				type: "item"
+			}]
+			x: 16.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["25600DDB544398F8"]
+			id: "2FF7397ABFAEDBAF"
+			tasks: [{
+				id: "1FA2229517B238B0"
+				item: "minecolonies:blockhutguardtower"
+				type: "item"
+			}]
+			x: 15.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["2FF7397ABFAEDBAF"]
+			id: "4F983B8CB2AD5B8F"
+			rewards: [{
+				id: "746886370D1DD129"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [{
+				id: "7D9DEBBC271297B1"
+				item: "minecolonies:blockhutarchery"
+				type: "item"
+			}]
+			x: 14.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["2FF7397ABFAEDBAF"]
+			id: "593DB7F5202CE9B9"
+			tasks: [{
+				id: "7A497F875E864E0D"
+				item: "minecolonies:blockhutcombatacademy"
+				type: "item"
+			}]
+			x: 16.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["5D8090AD3283660C"]
+			id: "7ECB69D7FCFE6A65"
+			tasks: [{
+				id: "228C22AA9DB61CCD"
+				item: "minecolonies:blockhutsawmill"
+				type: "item"
+			}]
+			x: 17.5d
+			y: -8.0d
+		}
+		{
+			dependencies: ["256189FB88A3891A"]
+			id: "2813379FC60572F3"
+			tasks: [{
+				id: "04C7F7776B45DBA6"
+				item: "minecolonies:blockhutstonesmeltery"
+				type: "item"
+			}]
+			x: 20.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["256189FB88A3891A"]
+			id: "4E69E8169B9A3B45"
+			tasks: [{
+				id: "754327261F9B4FDC"
+				item: "minecolonies:blockhutcrusher"
+				type: "item"
+			}]
+			x: 21.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["256189FB88A3891A"]
+			id: "54941AE289AAAD23"
+			tasks: [{
+				id: "2CF59448F4D77297"
+				item: "minecolonies:blockhutsifter"
+				type: "item"
+			}]
+			x: 20.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5D8090AD3283660C"]
+			id: "23B4E455697EE8FE"
+			tasks: [{
+				id: "7E0816F3B9ABD9A4"
+				item: "minecolonies:blockhutcomposter"
+				type: "item"
+			}]
+			x: 20.0d
+			y: -10.0d
+		}
+		{
+			dependencies: ["2FF7397ABFAEDBAF"]
+			id: "18875F3E0B52FB79"
+			tasks: [{
+				id: "78DD594D056F12E9"
+				item: "minecolonies:blockhutenchanter"
+				type: "item"
+			}]
+			x: 14.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["2FF7397ABFAEDBAF"]
+			id: "2569E8883C5C2BBF"
+			tasks: [{
+				id: "280F65D78CE4C947"
+				item: "minecolonies:blockhutalchemist"
+				type: "item"
+			}]
+			x: 15.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["6B36CC8FACDDBFAB"]
+			id: "4180DCBDEB0E4FF1"
+			tasks: [{
+				id: "34991B75587A6FDB"
+				item: "minecolonies:blockhutflorist"
+				type: "item"
+			}]
+			x: 23.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["6B36CC8FACDDBFAB"]
+			id: "382D560459125986"
+			tasks: [{
+				id: "23B5EDCD844C8D96"
+				item: "minecolonies:blockhutuniversity"
+				type: "item"
+			}]
+			x: 21.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["6B36CC8FACDDBFAB"]
+			id: "75F8FEAB93E1AA15"
+			tasks: [{
+				id: "76DC01E348B32366"
+				item: "minecolonies:blockhuthospital"
+				type: "item"
+			}]
+			x: 22.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["6B36CC8FACDDBFAB"]
+			id: "03A8603054640498"
+			tasks: [{
+				id: "75C79926D6F82323"
+				item: "minecolonies:blockhutschool"
+				type: "item"
+			}]
+			x: 21.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["256189FB88A3891A"]
+			id: "54131EEEEF57A796"
+			tasks: [{
+				id: "71CBDF984AE9C95C"
+				item: "minecolonies:blockhutglassblower"
+				type: "item"
+			}]
+			x: 20.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["6B36CC8FACDDBFAB"]
+			id: "60A11685BA840F7E"
+			rewards: [{
+				id: "59F8839AF25BC9F8"
+				type: "xp_levels"
+				xp_levels: 10
+			}]
+			tasks: [{
+				id: "66C22D70DF2B72D0"
+				item: "minecolonies:blockhuttavern"
+				type: "item"
+			}]
+			x: 23.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["256189FB88A3891A"]
+			id: "53A904E0DC7F8462"
+			tasks: [{
+				id: "70FB272C5EAE011B"
+				item: "minecolonies:blockhutdyer"
+				type: "item"
+			}]
+			x: 21.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5D8090AD3283660C"]
+			id: "1C4E7AC0B0A25BF7"
+			tasks: [{
+				id: "0C2C4E590367551F"
+				item: "minecolonies:blockhutfletcher"
+				type: "item"
+			}]
+			x: 18.0d
+			y: -10.0d
+		}
+		{
+			dependencies: ["5D8090AD3283660C"]
+			id: "68378D05B65DC112"
+			tasks: [{
+				id: "055A408CA3E30ABB"
+				item: "minecolonies:blockhutmechanic"
+				type: "item"
+			}]
+			x: 19.0d
+			y: -10.0d
+		}
+		{
+			dependencies: ["6B36CC8FACDDBFAB"]
+			id: "67E0D6BBD4DDD0FE"
+			tasks: [{
+				id: "03EB2583A0874FBD"
+				item: "minecolonies:blockhutplantation"
+				type: "item"
+			}]
+			x: 22.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["5D8090AD3283660C"]
+			id: "5972B2598F278C09"
+			tasks: [{
+				id: "7558F0FE1698230D"
+				item: "minecolonies:blockhutrabbithutch"
+				type: "item"
+			}]
+			x: 20.5d
+			y: -9.0d
+		}
+		{
+			dependencies: ["256189FB88A3891A"]
+			id: "089982A05A54DC56"
+			tasks: [{
+				id: "44FCEF2DAB2BEC31"
+				item: "minecolonies:blockhutconcretemixer"
+				type: "item"
+			}]
+			x: 19.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5D8090AD3283660C"]
+			id: "4FD5EDE5567F321B"
+			rewards: [{
+				id: "5BC72FD6F8792372"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [{
+				id: "0C68BF4336705E81"
+				item: "minecolonies:blockhutbeekeeper"
+				type: "item"
+			}]
+			x: 17.0d
+			y: -10.0d
+		}
+		{
+			dependencies: ["6B36CC8FACDDBFAB"]
+			id: "49878510E88E61E8"
+			tasks: [{
+				id: "1CE293DE712C39F3"
+				item: "minecolonies:blockhutbaker"
+				type: "item"
+			}]
+			x: 24.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["4F19ED35E1CB105E"]
+			id: "256189FB88A3891A"
+			rewards: [{
+				id: "33573E6C1FB033A4"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [{
+				id: "2EC85CA8284D30B1"
+				item: "minecolonies:blockhutblacksmith"
+				type: "item"
+			}]
+			x: 20.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["4CFB28884338C240"]
+			id: "633455FFC0E1F36A"
+			tasks: [{
+				id: "1D6030D160C5C105"
+				item: "minecolonies:blockhutdeliveryman"
+				type: "item"
+			}]
+			x: 22.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["014EC921E27221F4"]
+			id: "775C93297AC3C88A"
+			tasks: [{
+				id: "40583FA9370C2353"
+				item: "minecolonies:simplequarry"
+				type: "item"
+			}]
+			x: 15.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["775C93297AC3C88A"]
+			id: "4F417B80719475C8"
+			rewards: [{
+				id: "6894DDA054DA1B22"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [{
+				id: "59DB8CE1508548CF"
+				item: "minecolonies:mediumquarry"
+				type: "item"
+			}]
+			x: 14.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["4F19ED35E1CB105E"]
+			id: "028BB1A6B7A873D2"
+			rewards: [{
+				id: "55A9A878370737DC"
+				type: "xp_levels"
+				xp_levels: 5
+			}]
+			tasks: [{
+				id: "2808FEBFB66972FB"
+				item: "minecolonies:blockhutgraveyard"
+				type: "item"
+			}]
+			x: 14.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["028BB1A6B7A873D2"]
+			id: "69A63A2DAEED1555"
+			tasks: [{
+				id: "679444E46958618D"
+				item: "minecolonies:blockminecoloniesgrave"
+				type: "item"
+			}]
+			x: 13.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["028BB1A6B7A873D2"]
+			id: "1E956FAF46167A79"
+			tasks: [{
+				id: "6519FADE01EE6502"
+				item: "minecolonies:blockminecoloniesnamedgrave"
+				type: "item"
+			}]
+			x: 12.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4F19ED35E1CB105E"]
+			id: "02C7E8E457FACBF8"
+			tasks: [{
+				id: "2E1F6192344F2F86"
+				item: "minecolonies:blockpostbox"
+				type: "item"
+			}]
+			x: 15.0d
+			y: -1.5d
+		}
+	]
+	title: "Minecolonies"
+}

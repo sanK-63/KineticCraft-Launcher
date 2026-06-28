@@ -1,0 +1,38 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+muted: false
+jailed: false
+ip-address: fe80:0:0:0:b2d8:1279:a747:493e%6
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 1776186307390
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1776249916375
+  login: 1776249415442
+money: '0'
+last-account-name: sank
+lastlocation:
+  world: 0d9cc8e1-3f4a-4db7-a84e-6580ea5ba1a8
+  world-name: world
+  x: 935.2263216218986
+  y: 68.0
+  z: 453.56096418453797
+  yaw: 173.94793701171875
+  pitch: 7.048105716705322
+logoutlocation:
+  world: 0d9cc8e1-3f4a-4db7-a84e-6580ea5ba1a8
+  world-name: world
+  x: -1203.7162249879632
+  y: 96.58828727388222
+  z: -1236.6469615970288
+  yaw: 68.79473876953125
+  pitch: 15.600105285644531

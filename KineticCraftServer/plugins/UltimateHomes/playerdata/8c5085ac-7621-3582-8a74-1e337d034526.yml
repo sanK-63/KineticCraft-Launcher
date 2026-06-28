@@ -1,0 +1,11 @@
+player:
+  info:
+    lastSeenAs: _sanK
+homes:
+  '1':
+    x: -181
+    y: 88
+    z: 42
+    yaw: 2.9511178
+    pitch: 12.599995
+    world: world

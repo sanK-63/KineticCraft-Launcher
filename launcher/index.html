@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https://minotar.net https://*.supabase.co https://api.ashcon.app; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://unpkg.com https://cdn.jsdelivr.net https://api.mcsrvstat.us https://mcapi.us; font-src 'self' https://cdnjs.cloudflare.com;">
+    <title>KineticCraft Launcher</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="launcher-body">
+    <div class="bg-overlay"></div>
+
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-box glass">
+            <h2>Вход в аккаунт</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Пароль" required>
+                <button type="submit" class="btn-login">ВОЙТИ</button>
+            </form>
+            <div class="auth-divider"><span>или</span></div>
+            <button id="login-web-btn" class="btn-web">Войти через сайт</button>
+            <div class="remember-me-container">
+                <input type="checkbox" id="remember-me" checked>
+                <label for="remember-me">Не выходить из аккаунта</label>
+            </div>
+            <p id="login-error" class="login-error"></p>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <header class="window-header">
+            <div class="drag-region">KineticCraft v1.0</div>
+            <div class="window-controls">
+                <button id="menuBtn" class="control-btn"><i class="fas fa-bars"></i></button>
+                <button id="minimizeBtn" class="control-btn"><i class="fas fa-minus"></i></button>
+                <button id="closeBtn" class="control-btn close-btn"><i class="fas fa-times"></i></button>
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <button id="nav-home" class="nav-btn active"><i class="fas fa-home"></i> Главная</button>
+            <button id="nav-friends" class="nav-btn"><i class="fas fa-user-friends"></i> Друзья</button>
+            <button id="nav-settings" class="nav-btn"><i class="fas fa-cog"></i> Настройки</button>
+        </nav>
+
+        <main class="pages-container">
+            <!-- Главная страница -->
+            <div id="page-home" class="full-page active">
+                <div class="content-grid container">
+                    <aside class="col-4 side-panel glass">
+                        <div class="user-profile">
+                            <img src="https://minotar.net/helm/_sanK/64" alt="Avatar" class="avatar">
+                            <span class="username">thealex200</span>
+                            <button id="logout-btn" class="btn-logout" title="Выйти"><i class="fas fa-sign-out-alt"></i></button>
+                        </div>
+
+                        <div class="skin-display-wrapper">
+                            <h3>ВНЕШНИЙ ВИД</h3>
+                            <canvas id="minecraft-skin-2d" width="128" height="256"></canvas>
+                        </div>
+
+                        <div class="launch-zone">
+                            <div class="server-select glass">
+                                <i class="fas fa-server"></i>
+                                <span>Kinetic Main (1.20.1)</span>
+                            </div>
+
+                            <div id="download-zone" class="download-info" style="display: none;">
+                                <div class="status-labels">
+                                    <span id="status-text">Подготовка...</span>
+                                    <span id="percent-text">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="progress-fill"></div>
+                                </div>
+                            </div>
+
+                            <button id="play-btn" class="btn-launch primary-gradient">
+                                ВОЙТИ В ИГРУ
+                            </button>
+                        </div>
+                    </aside>
+
+                    <section class="col-8 news-panel glass">
+                        <h2 class="panel-title">Новости проекта</h2>
+                        <div class="news-list">
+                            <div class="news-card">
+                                <div class="news-date">30 марта 2026</div>
+                                <h3>Обновление сборки: 48 модов!</h3>
+                                <p>Добавлены Mekanism, Create и Alex's Mobs. Наслаждайтесь техническим прогрессом.</p>
+                            </div>
+                            <div class="news-card">
+                                <div class="news-date">28 марта 2026</div>
+                                <h3>Добавлен новый игровой режим</h3>
+                                <p>Теперь вы можете насладиться совершенно новым режимом выживания с уникальными
+                                    механиками.</p>
+                            </div>
+                            <div class="news-card">
+                                <div class="news-date">25 марта 2026</div>
+                                <h3>Обновление сервера</h3>
+                                <p>Произведена оптимизация производительности и исправлены критические ошибки.</p>
+                            </div>
+                        </div>
+
+                        <div class="online-counter">
+                            <i class="fas fa-users"></i>
+                            <span>Игроков онлайн: <b class="accent">0 / 100</b></span>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Друзья страница -->
+            <div id="page-friends" class="full-page">
+                <div class="friends-page">
+                    <h2><i class="fas fa-user-friends"></i> Друзья</h2>
+                    <div class="search-box">
+                        <input type="text" id="page-friend-search-input" placeholder="Поиск игроков...">
+                        <button onclick="handleSearch('page')"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div id="page-friends-list" class="friends-grid"></div>
+                </div>
+            </div>
+
+            <!-- Настройки страница -->
+            <div id="page-settings" class="full-page">
+                <div class="settings-page">
+                    <h2><i class="fas fa-cog"></i> Настройки</h2>
+                    <div class="settings-tabs">
+                        <button class="settings-tab active" data-tab="game"><i class="fas fa-gamepad"></i> Игра</button>
+                        <button class="settings-tab" data-tab="graphics"><i class="fas fa-display"></i> Графика</button>
+                        <button class="settings-tab" data-tab="launcher"><i class="fas fa-rocket"></i> Лаунчер</button>
+                    </div>
+                    <div class="settings-panels">
+                        <div id="settings-panel-game" class="settings-panel active">
+                            <div class="settings-card">
+                                <div class="settings-row">
+                                    <div class="settings-label"><i class="fas fa-memory"></i> RAM</div>
+                                    <div class="settings-control">
+                                        <input type="range" id="ram-slider" min="2" max="16" value="4">
+                                        <span id="ram-val" class="slider-value">4 ГБ</span>
+                                    </div>
+                                </div>
+                                <div class="settings-row">
+                                    <div class="settings-label"><i class="fas fa-download"></i> Автообновление</div>
+                                    <div class="settings-control">
+                                        <label class="toggle"><input type="checkbox" id="auto-update-mods" checked><span
+                                                class="toggle-slider"></span></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="settings-panel-graphics" class="settings-panel">
+                            <div class="settings-card">
+                                <div class="settings-row">
+                                    <div class="settings-label"><i class="fas fa-expand"></i> Полноэкранный</div>
+                                    <div class="settings-control">
+                                        <label class="toggle"><input type="checkbox" id="fullscreen-check"><span
+                                                class="toggle-slider"></span></label>
+                                    </div>
+                                </div>
+                                <div class="settings-row">
+                                    <div class="settings-label"><i class="fas fa-eye"></i> VSync</div>
+                                    <div class="settings-control">
+                                        <label class="toggle"><input type="checkbox" id="vsync-check" checked><span
+                                                class="toggle-slider"></span></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="settings-panel-launcher" class="settings-panel">
+                            <div class="settings-card">
+                                <div class="settings-row">
+                                    <div class="settings-label"><i class="fas fa-volume-up"></i> Звук</div>
+                                    <div class="settings-control">
+                                        <input type="range" id="sound-slider" min="0" max="100" value="80">
+                                        <span id="sound-val" class="slider-value">80%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="save-btn" onclick="saveSettings()"><i class="fas fa-save"></i> Сохранить</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Sidebar / Full Menu -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-tabs">
+                <button id="tab-friends" class="sidebar-tab active" onclick="switchTab('friends')">
+                    <i class="fas fa-user-friends"></i> Друзья
+                </button>
+                <button id="tab-chat" class="sidebar-tab" onclick="switchTab('chat')">
+                    <i class="fas fa-comments"></i> Чат
+                </button>
+                <button id="tab-settings" class="sidebar-tab" onclick="switchTab('settings')">
+                    <i class="fas fa-cog"></i> Настройки
+                </button>
+            </div>
+            <button id="sidebarClose" class="sidebar-close control-btn"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- Друзья -->
+        <div id="panel-friends" class="sidebar-panel active">
+            <div class="online-status-bar glass">
+                <i class="fas fa-circle"></i>
+                <span>Онлайн: <b id="online-count">0</b> / <span id="max-players">100</span></span>
+            </div>
+            <div class="search-box glass">
+                <input type="text" id="sidebar-friend-search-input" placeholder="Поиск игроков...">
+                <button onclick="handleSearch('sidebar')"><i class="fas fa-search"></i></button>
+            </div>
+            <div id="sidebar-requests-list" class="friends-grid"></div>
+            <div id="sidebar-friends-list" class="friends-grid"></div>
+            <div id="sidebar-search-list" class="friends-grid" style="display: none;"></div>
+        </div>
+
+        <!-- Чат -->
+        <div id="panel-chat" class="sidebar-panel">
+            <div id="chat-messages" class="chat-messages"></div>
+            <div class="chat-input-zone">
+                <input type="text" id="chat-input" placeholder="Введите сообщение...">
+            </div>
+        </div>
+
+        <!-- Настройки -->
+        <div id="panel-settings" class="sidebar-panel">
+            <div class="settings-menu-tabs">
+                <button class="settings-menu-tab active" data-menu="game" onclick="switchSettingsMenu('game')">
+                    <i class="fas fa-gamepad"></i> Игра
+                </button>
+                <button class="settings-menu-tab" data-menu="launcher" onclick="switchSettingsMenu('launcher')">
+                    <i class="fas fa-rocket"></i> Лаунчер
+                </button>
+            </div>
+            <div id="menu-game" class="settings-menu-content active">
+                <div class="settings-card glass">
+                    <div class="settings-row">
+                        <div class="settings-label"><i class="fas fa-memory"></i> RAM</div>
+                        <div class="settings-control">
+                            <input type="range" id="menu-ram-slider" min="2" max="16" value="4">
+                            <span id="menu-ram-val" class="slider-value">4 ГБ</span>
+                        </div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-label"><i class="fas fa-expand"></i> Полноэкранный</div>
+                        <div class="settings-control">
+                            <label class="toggle"><input type="checkbox" id="menu-fullscreen"><span
+                                    class="toggle-slider"></span></label>
+                        </div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-label"><i class="fas fa-eye"></i> VSync</div>
+                        <div class="settings-control">
+                            <label class="toggle"><input type="checkbox" id="menu-vsync" checked><span
+                                    class="toggle-slider"></span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="menu-launcher" class="settings-menu-content">
+                <div class="settings-card glass">
+                    <div class="settings-row">
+                        <div class="settings-label"><i class="fas fa-volume-up"></i> Звук</div>
+                        <div class="settings-control">
+                            <input type="range" id="menu-volume" min="0" max="100" value="80">
+                            <span id="menu-volume-val" class="slider-value">80%</span>
+                        </div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-label"><i class="fas fa-download"></i> Автообновление</div>
+                        <div class="settings-control">
+                            <label class="toggle"><input type="checkbox" id="menu-auto-update" checked><span
+                                    class="toggle-slider"></span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="save-btn" onclick="saveMenuSettings()"><i class="fas fa-save"></i> Сохранить</button>
+        </div>
+
+        <!-- Private Chat Zone -->
+        <div id="private-chat-zone" class="private-chat-zone"></div>
+    </aside>
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>

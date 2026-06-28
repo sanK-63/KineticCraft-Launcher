@@ -1,0 +1,41 @@
+{
+  "name": "kinetic-craft",
+  "version": "1.0.0",
+  "description": "Launcher for KineticCraft",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist": "electron-builder"
+  },
+  "author": "_sanK",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.100.1",
+    "axios": "^1.14.0",
+    "minecraft-launcher-core": "^3.18.2",
+    "skinview3d": "^3.4.1"
+  },
+  "build": {
+    "appId": "com.kinetic.craft",
+    "productName": "KineticCraft",
+    "win": {
+      "target": "nsis"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "bg.png"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "uuid": "46938a7e-093d-38a4-b066-d146f1b80c28",
+    "name": "VESSNIK",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  },
+  {
+    "uuid": "8c5085ac-7621-3582-8a74-1e337d034526",
+    "name": "_sanK",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  },
+  {
+    "uuid": "9b5e4986-f433-3227-8121-2bb6f66a41c4",
+    "name": "sank",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  }
+]

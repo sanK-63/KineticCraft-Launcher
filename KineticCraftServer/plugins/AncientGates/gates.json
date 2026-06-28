@@ -1,0 +1,114 @@
+{
+  "1": {
+    "froms": [
+      {
+        "world": "world",
+        "x": 89.0,
+        "y": 96.0,
+        "z": -203.0,
+        "yaw": 0.0,
+        "pitch": 0.0
+      }
+    ],
+    "tos": [
+      {
+        "world": "world",
+        "x": -1249.5,
+        "y": 68.0,
+        "z": -1249.5,
+        "yaw": -175.65149,
+        "pitch": -10.050197
+      }
+    ],
+    "entities": true,
+    "vehicles": false,
+    "inventory": "TRUE",
+    "material": "WATER",
+    "msg": "Ratmir",
+    "cost": 0.0
+  },
+  "2": {
+    "froms": [
+      {
+        "world": "world",
+        "x": 139.0,
+        "y": 96.0,
+        "z": -152.0,
+        "yaw": 0.0,
+        "pitch": 0.0
+      }
+    ],
+    "tos": [
+      {
+        "world": "world",
+        "x": 1250.3303675173868,
+        "y": 64.0,
+        "z": -1247.633008293477,
+        "yaw": 90.761856,
+        "pitch": -13.050202
+      }
+    ],
+    "entities": true,
+    "vehicles": false,
+    "inventory": "TRUE",
+    "material": "ENDGATEWAY",
+    "msg": "Kostya",
+    "cost": 0.0
+  },
+  "3": {
+    "froms": [
+      {
+        "world": "world",
+        "x": 88.0,
+        "y": 96.0,
+        "z": -103.0,
+        "yaw": 0.0,
+        "pitch": 0.0
+      }
+    ],
+    "tos": [
+      {
+        "world": "world",
+        "x": -1272.9425106988222,
+        "y": 126.0,
+        "z": 1265.1130538253099,
+        "yaw": -41.67801,
+        "pitch": 0.14922406
+      }
+    ],
+    "entities": true,
+    "vehicles": false,
+    "inventory": "TRUE",
+    "material": "LAVA",
+    "msg": "Nikita",
+    "cost": 0.0
+  },
+  "4": {
+    "froms": [
+      {
+        "world": "world",
+        "x": 39.0,
+        "y": 96.0,
+        "z": -154.0,
+        "yaw": 0.0,
+        "pitch": 0.0
+      }
+    ],
+    "tos": [
+      {
+        "world": "world",
+        "x": 1250.5,
+        "y": 63.0,
+        "z": 1250.5,
+        "yaw": -41.67801,
+        "pitch": 0.14922406
+      }
+    ],
+    "entities": true,
+    "vehicles": false,
+    "inventory": "TRUE",
+    "material": "PORTAL",
+    "msg": "Sank",
+    "cost": 0.0
+  }
+}
